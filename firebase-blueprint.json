@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "A customer pizza order",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Customer's full name" },
+        "phoneNumber": { "type": "string", "description": "Customer's contact number" },
+        "address": { "type": "string", "description": "Delivery address" },
+        "items": { 
+          "type": "array", 
+          "description": "List of ordered items",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "quantity": { "type": "integer" },
+              "price": { "type": "string" }
+            }
+          }
+        },
+        "total": { "type": "number", "description": "Total order amount" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "delivering", "completed", "cancelled"], "description": "Order fulfillment status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of order placement" }
+      },
+      "required": ["customerName", "phoneNumber", "address", "items", "total", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of all customer orders"
+    }
+  }
+}
